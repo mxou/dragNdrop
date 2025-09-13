@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Drag & Drop Grid</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        height: 100vh;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 100px);
+        grid-template-rows: repeat(2, 100px);
+        gap: 10px;
+      }
+      .cell {
+        border: 2px dashed #aaa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .draggable {
+        width: 80px;
+        height: 80px;
+        background: rgb(201, 40, 12);
+        cursor: grab;
+      }
+      #box2 {
+        background: rgb(56, 36, 238);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <div class="cell">
+        <div id="box" class="draggable" draggable="true"></div>
+      </div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell">
+        <div id="box2" class="draggable" draggable="true"></div>
+      </div>
+    </div>
+
+    <script>
+      const draggable = document.getElementById("box");
+      const draggable2 = document.getElementById("box2");
+      const cells = document.querySelectorAll(".cell");
+
+      draggable.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", e.target.id);
+      });
+      draggable2.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", e.target.id);
+      });
+
+      cells.forEach((cell) => {
+        cell.addEventListener("dragover", (e) => {
+          e.preventDefault();
+        });
+
+        cell.addEventListener("drop", (e) => {
+          e.preventDefault();
+
+          if (cell.querySelector(".draggable")) {
+            cell.style.cursor = "not-allowed";
+            return;
+          }
+
+          const id = e.dataTransfer.getData("text/plain");
+          const dragged = document.getElementById(id);
+          cell.appendChild(dragged);
+        });
+      });
+    </script>
+  </body>
+</html>
